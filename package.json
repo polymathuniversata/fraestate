@@ -1,0 +1,26 @@
+{
+  "name": "fraestate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fraestate build sprint: fractional ownership of a Dar es Salaam flat, from 10,000 TZS, on Arc Testnet",
+  "scripts": {
+    "preflight": "node scripts/00-preflight.mjs",
+    "entity-secret": "node scripts/01-register-entity-secret.mjs",
+    "wallets": "node scripts/02-create-wallet-set.mjs",
+    "deploy": "node scripts/03-deploy-share-token.mjs",
+    "mint": "node scripts/04-mint-demo-shares.mjs",
+    "fund": "node scripts/05-fund-investors.mjs",
+    "buy": "node scripts/06-buy-units.mjs",
+    "receipts": "node scripts/07-receipts.mjs",
+    "rent": "node scripts/08-distribute-rent.mjs",
+    "dashboard": "node scripts/dashboard.mjs",
+    "status": "node scripts/status.mjs",
+    "server": "node server/index.mjs",
+    "test": "node --test server/test/*.test.mjs"
+  },
+  "dependencies": {
+    "@circle-fin/developer-controlled-wallets": "^10.0.0",
+    "@circle-fin/smart-contract-platform": "^9.0.0"
+  }
+}
