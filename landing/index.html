@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fraestate — own a part of a flat in Dar es Salaam, from 10,000 TZS</title>
+<meta name="description" content="Fraestate lets anyone own a small part of a real flat in Dar es Salaam and receive rent every month. From 10,000 TZS." />
+<style>
+  :root {
+    --ink:#101828; --muted:#475467; --line:#e4e7ec; --bg:#f8fafc;
+    --primary:#155eef; --primary-dark:#0f4bbf; --accent:#027a48; --warn:#b54708;
+    --card:#ffffff; --shadow:0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.08);
+    --radius:16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; color:var(--ink); background:var(--bg);
+         font:16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  a { color:var(--primary); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  img { max-width:100%; display:block; }
+  .container { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .nav { position:sticky; top:0; z-index:10; background:rgba(248,250,252,.85);
+         backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line); }
+  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:64px; gap:12px; }
+  .brand { font-weight:700; font-size:18px; letter-spacing:-.02em; color:var(--ink); }
+  .nav-links { display:flex; gap:20px; align-items:center; }
+  .menu-btn { display:none; background:transparent; border:1px solid var(--line); border-radius:10px;
+              padding:8px 10px; cursor:pointer; font-size:18px; line-height:1; }
+  .nav-links a { color:var(--muted); font-size:14px; font-weight:500; transition:color .15s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--ink); text-decoration:none; }
+  .nav-links a:focus-visible, .menu-btn:focus-visible, .btn:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px;
+         padding:12px 22px; border-radius:999px; font-weight:600; font-size:15px;
+         border:1px solid transparent; cursor:pointer; transition:transform .15s, box-shadow .15s, background .15s; }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .btn-primary { background:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(21,94,239,.25); }
+  .btn-primary:hover { background:var(--primary-dark); }
+  .btn-outline { background:#fff; color:var(--ink); border-color:var(--line); }
+  .btn-outline:hover { border-color:var(--primary); color:var(--primary); }
+  .hero { padding:96px 0 72px; background:radial-gradient(1200px 600px at 50% -10%, rgba(21,94,239,.10), transparent 60%); }
+  .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+  .eyebrow { display:inline-block; font-size:13px; font-weight:600; color:var(--primary);
+             background:#eef4ff; border:1px solid #d1e0ff; padding:6px 12px; border-radius:999px; margin-bottom:20px; }
+  h1 { font-size:56px; line-height:1.05; letter-spacing:-.035em; margin:0 0 18px; }
+  .hero p.lead { font-size:20px; color:var(--muted); margin:0 0 32px; max-width:520px; }
+  .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+  .hero-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+               box-shadow:var(--shadow); padding:24px; }
+  .hero-card h3 { margin:0 0 4px; font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+  .hero-card .price { font-size:40px; font-weight:700; letter-spacing:-.02em; margin:8px 0 4px; }
+  .hero-card .price span { font-size:16px; color:var(--muted); font-weight:500; }
+  .stat-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  .stat-row div { background:var(--bg); border-radius:12px; padding:12px 14px; }
+  .stat-row span { display:block; font-size:12px; color:var(--muted); }
+  .stat-row strong { font-size:18px; font-variant-numeric:tabular-nums; }
+  .progress { height:10px; background:#eef2f6; border-radius:999px; overflow:hidden; margin:16px 0 8px; }
+  .progress > span { display:block; height:100%; background:var(--primary); border-radius:999px; width:0.025%; min-width:6px; }
+  .section { padding:88px 0; }
+  .section.alt { background:#fff; }
+  .section-head { max-width:640px; margin-bottom:48px; }
+  .section-head h2 { font-size:36px; line-height:1.15; letter-spacing:-.025em; margin:0 0 12px; }
+  .section-head p { font-size:18px; color:var(--muted); margin:0; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+          box-shadow:var(--shadow); padding:28px; }
+  .card h3 { margin:0 0 8px; font-size:18px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; counter-reset:step; }
+  .step { position:relative; padding:28px 24px 24px; background:var(--card); border:1px solid var(--line);
+          border-radius:var(--radius); }
+  .step::before { content:counter(step, decimal-leading-zero); counter-increment:step;
+                  position:absolute; top:20px; right:20px; font-size:13px; font-weight:700;
+                  color:var(--primary); background:#eef4ff; padding:4px 8px; border-radius:8px; }
+  .step h3 { margin:0 0 8px; font-size:18px; }
+  .step p { margin:0; color:var(--muted); font-size:15px; }
+  .features { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .feature { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .feature strong { display:block; font-size:15px; margin-bottom:4px; }
+  .feature span { font-size:14px; color:var(--muted); }
+  .demo { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+  .demo-box { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border-radius:20px;
+              padding:32px; box-shadow:0 20px 40px rgba(15,23,42,.25); }
+  .demo-box h3 { margin:0 0 6px; font-size:22px; letter-spacing:-.02em; }
+  .demo-box p { color:#cbd5e1; margin:0 0 20px; }
+  .demo-box .row { display:flex; justify-content:space-between; padding:10px 0; border-top:1px solid rgba(255,255,255,.1); }
+  .demo-box .row span { color:#94a3b8; font-size:14px; }
+  .demo-box .row strong { font-variant-numeric:tabular-nums; }
+  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .price-card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+                padding:32px; box-shadow:var(--shadow); }
+  .price-card.highlight { border-color:var(--primary); box-shadow:0 0 0 2px rgba(21,94,239,.15), var(--shadow); }
+  .price-card h3 { margin:0 0 4px; font-size:20px; }
+  .price-card .tag { font-size:13px; color:var(--muted); margin-bottom:16px; }
+  .price-card .amount { font-size:34px; font-weight:700; letter-spacing:-.02em; margin:8px 0 4px; }
+  .price-card .amount span { font-size:14px; color:var(--muted); font-weight:500; }
+  .price-card ul { list-style:none; padding:0; margin:20px 0 0; }
+  .price-card li { padding:8px 0; font-size:15px; color:var(--muted); border-top:1px solid var(--line); }
+  .price-card li::before { content:"✓  "; color:var(--accent); font-weight:700; }
+  .cta { text-align:center; padding:96px 0; background:linear-gradient(180deg,#fff 0%,#eef4ff 100%); }
+  .cta h2 { font-size:40px; letter-spacing:-.025em; margin:0 0 12px; }
+  .cta p { font-size:18px; color:var(--muted); margin:0 0 32px; }
+  footer { padding:48px 0 32px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; }
+  .footer-grid h4 { margin:0 0 12px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink); }
+  .footer-grid a { display:block; color:var(--muted); margin-bottom:8px; font-size:14px; }
+  .footer-grid a:hover { color:var(--ink); }
+  .disclaimer { margin-top:32px; padding-top:24px; border-top:1px solid var(--line); font-size:12px; color:#98a2b3; }
+  @media (max-width:900px) {
+    h1 { font-size:40px; }
+    .hero-grid, .demo, .pricing { grid-template-columns:1fr; }
+    .cards { grid-template-columns:1fr; }
+    .steps { grid-template-columns:1fr; }
+    .features { grid-template-columns:1fr 1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .section { padding:64px 0; }
+  }
+  @media (max-width:720px) {
+    .menu-btn { display:flex; }
+    .nav-links { position:absolute; top:64px; left:0; right:0; background:#fff;
+                 border-bottom:1px solid var(--line); box-shadow:var(--shadow);
+                 flex-direction:column; align-items:stretch; gap:0; padding:8px 16px 16px;
+                 display:none; }
+    .nav-links.open { display:flex; }
+    .nav-links a { padding:12px 8px; border-radius:10px; }
+    .nav-links a:hover { background:var(--bg); text-decoration:none; }
+    .nav-inner { position:relative; }
+  }
+  @media (max-width:560px) {
+    .features { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr; }
+    h1 { font-size:34px; }
+    .section-head h2 { font-size:28px; }
+  }
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s, transform .6s; }
+  .reveal.in { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">Fraestate</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#how">How it works</a>
+      <a href="#flat">The flat</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://fraestate-dashboard-hobuzq.freebuff.site" target="_blank" rel="noopener">Demo dashboard</a>
+      <a class="btn btn-primary" href="#start">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Dar es Salaam · Arc Testnet demo</span>
+        <h1>Own a part of a flat. From 10,000 TZS.</h1>
+        <p class="lead">Fraestate lets you buy a small share of a real flat in Dar es Salaam and receive rent every month. No bank loan. No minimum of millions. One unit costs 10,000 TZS.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://fraestate-dashboard-hobuzq.freebuff.site" target="_blank" rel="noopener">See the demo flat</a>
+          <a class="btn btn-outline" href="#how">How it works</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Sinza 2-bedroom flat (demo)</h3>
+        <div class="price">10,000 TZS <span>per unit</span></div>
+        <div class="stat-row">
+          <div><span>Flat price</span><strong>200,000,000 TZS</strong></div>
+          <div><span>Units in the flat</span><strong>20,000</strong></div>
+          <div><span>Rent per unit</span><strong>60 TZS / month</strong></div>
+          <div><span>Gross yield</span><strong>7.2% / year</strong></div>
+        </div>
+        <div class="progress" title="0.025% of the flat is sold"><span></span></div>
+        <p style="margin:0;color:var(--muted);font-size:13px;">5 of 20,000 units sold on testnet. Each unit is a token on Arc.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Three steps. You do them from a phone. We handle the chain.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Buy a unit</h3>
+          <p>Pay 10,000 TZS by mobile money. You get one unit in your wallet. The unit is a token on Arc, and it is yours.</p>
+        </div>
+        <div class="step">
+          <h3>Earn rent</h3>
+          <p>Rent arrives every month. We split it by units held and pay every owner in one run. One unit earns 60 TZS a month.</p>
+        </div>
+        <div class="step">
+          <h3>Track it</h3>
+          <p>One public page shows the units, the rent, the payments and the link to the chain. Anyone can check.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="flat">
+    <div class="container demo">
+      <div>
+        <div class="section-head" style="margin-bottom:24px;">
+          <h2>The flat, today</h2>
+          <p>A two-bedroom flat in Sinza, Dar es Salaam. 200 million shillings. 20,000 units. Rent of 1.2 million shillings a month.</p>
+        </div>
+        <p style="color:var(--muted);margin:0 0 20px;">This is a testnet demo. The numbers are real market numbers for Sinza. When a real flat is signed, we replace the price and the rent with the signed numbers. The 10,000 TZS unit stays.</p>
+        <a class="btn btn-outline" href="https://fraestate-dashboard-hobuzq.freebuff.site" target="_blank" rel="noopener">Open the public dashboard</a>
+      </div>
+      <div class="demo-box">
+        <h3>Sinza 2-bedroom flat</h3>
+        <p>Dar es Salaam · demo</p>
+        <div class="row"><span>Flat price</span><strong>200,000,000 TZS</strong></div>
+        <div class="row"><span>Units</span><strong>20,000</strong></div>
+        <div class="row"><span>Unit price</span><strong>10,000 TZS</strong></div>
+        <div class="row"><span>Rent this month</span><strong>1,200,000 TZS</strong></div>
+        <div class="row"><span>Per unit</span><strong>60 TZS</strong></div>
+        <div class="row"><span>Units sold</span><strong>5 of 20,000</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why this needs a stablecoin rail</h2>
+        <p>Rent is small and repeats every month. Paying 500 owners by bank transfer costs more than the rent of some of them.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><strong>Settles in seconds</strong><span>A subscription or a rent payout lands the same day, not in days.</span></div>
+        <div class="feature"><strong>Costs a fraction of a cent</strong><span>A 60 TZS monthly rent payment is viable because the transfer is cheap.</span></div>
+        <div class="feature"><strong>One rail, many countries</strong><span>USDC is the same asset on every chain we use. The diaspora can own a piece of home.</span></div>
+        <div class="feature"><strong>Public record</strong><span>Every payment is on chain. An owner can check it without trusting us.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Pricing</h2>
+        <p>We sell the platform to property companies. Investors use it free.</p>
+      </div>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>SaaS</h3>
+          <div class="tag">For property companies running their own brand</div>
+          <div class="amount">$1,500–$6,000 <span>/ month</span></div>
+          <ul>
+            <li>Monthly platform fee by assets under administration</li>
+            <li>$2 per active investor per month</li>
+            <li>0.5–1.5% of raised capital</li>
+            <li>15–25 bps of rent paid out</li>
+          </ul>
+        </div>
+        <div class="price-card highlight">
+          <h3>AI as a service</h3>
+          <div class="tag">Agents do the work, you pay per task</div>
+          <div class="amount">$0.05–$2.00 <span>per task</span></div>
+          <ul>
+            <li>Underwriting, document review, investor questions</li>
+            <li>Payout exceptions and reporting</li>
+            <li>Metered, paid in USDC</li>
+            <li>$99–$999 / month subscription with task quota</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="start">
+    <div class="container">
+      <h2>Start with one flat.</h2>
+      <p>Run the demo, see the pricing, or talk to us about a pilot.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://fraestate-dashboard-hobuzq.freebuff.site" target="_blank" rel="noopener">Open the demo</a>
+        <a class="btn btn-outline" href="#pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px;">Fraestate</div>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Fractional ownership of real flats in Dar es Salaam. Built on Circle and Arc.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="#how">How it works</a>
+        <a href="#flat">The flat</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <a href="https://fraestate-dashboard-hobuzq.freebuff.site" target="_blank" rel="noopener">Demo dashboard</a>
+      </div>
+
+    </div>
+    <div class="disclaimer">
+      Testnet demo. The token has no transfer rules. A unit is not a share and this page is not an offer. Numbers are demo figures based on Sinza market data. Page is informational only.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle.
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  function closeMenu() {
+    if (!navLinks || !menuBtn) return;
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  }
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('click', (e) => {
+      if (!navLinks.classList.contains('open')) return;
+      if (navLinks.contains(e.target) || menuBtn.contains(e.target)) return;
+      closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+  // Highlight the nav link for the section in view.
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const sectionIds = ['#how', '#flat', '#pricing', '#start'];
+  const sections = sectionIds.map(id => document.querySelector(id)).filter(Boolean);
+  if (sections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = '#' + entry.target.id;
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(s => spy.observe(s));
+  }
+  // Scroll reveal for cards and sections.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.card, .step, .feature, .price-card, .hero-card, .demo-box').forEach(el => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+</script>
+</body>
+</html>
