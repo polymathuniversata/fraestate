@@ -15,7 +15,7 @@ reads many.
 | --- | --- |
 | Project name | Fraestate |
 | One line | Own a real part of a Dar es Salaam flat from 10,000 shillings, with rent paid in USDC on Arc. |
-| Website | https://fraestate-dashboard-hobuzq.freebuff.site |
+| Website | https://fraestate-dashboard.vercel.app |
 | Category | Treasury management; Agentic economic activity |
 | Stage | Testnet demo live, mainnet within the grant |
 | Amount requested | **$20,000 USDC** |
@@ -64,7 +64,7 @@ reads many.
 > - Five purchases of one unit each. Each owner pays 3.85 USDC, which is 10,000 TZS at the
 >   demo rate of 2,600 TZS per USDC. The unit is minted to the owner's wallet.
 > - One rent run: 300 TZS split by units held, one payout per owner, a receipt per owner.
-> - A public page, no login: https://fraestate-dashboard-hobuzq.freebuff.site
+> - A public page, no login: https://fraestate-dashboard.vercel.app
 >
 > Not live yet: mainnet, mobile money, KYC, a signed building, and secondary transfers. The
 > demo token is Circle's ERC-1155 template. It has no transfer rules and it is not a share.
@@ -108,7 +108,7 @@ Never write "we will build." Circle checks whether it runs.
 > - 6 wallets, 5 owners, 5 completed purchases of one unit each.
 > - 19.25 USDC (50,000 TZS) moved through the purchase flow.
 > - One rent run paid 5 owners, 300 TZS in total, with a receipt per owner.
-> - A public page with live balances: https://fraestate-dashboard-hobuzq.freebuff.site
+> - A public page with live balances: https://fraestate-dashboard.vercel.app
 > - Pilot: a letter of intent from `[Property manager]`, with `[N]` units and `[N]` owners
 >   planned.
 >

@@ -195,8 +195,8 @@ const html = `<!doctype html>
     <div class="badge">Arc Testnet · demo</div>
   </div>
 
-  <h1>${esc(offering)}</h1>
-  <p class="sub">The flat costs ${formatTzs(FLAT_VALUE_TZS)}. It is split into ${TOTAL_UNITS.toLocaleString("en-US")} units of ${formatTzs(UNIT_TZS)}. Anyone can buy a unit and own a part of the flat, and the rent comes back to every owner.</p>
+  <h1>Fractional flat ownership dashboard</h1>
+  <p class="sub">Choose a page: <a href="./overview.html" target="_blank" rel="noopener">Overview</a> | <a href="./owners.html" target="_blank" rel="noopener">Owners</a> | <a href="./rent-runs.html" target="_blank" rel="noopener">Rent runs</a> | <a href="./purchases.html" target="_blank" rel="noopener">Purchases</a></p>
   <p class="rate">Demo rate: 1 USDC = ${TZS_PER_USDC} TZS, so one unit is about ${UNIT_USDC} USDC. Every number on this page is read from Arc Testnet and Circle.</p>
 
   <section>
@@ -268,14 +268,7 @@ ${runRows || '        <tr><td colspan="6" class="empty">No run yet.</td></tr>'}
   </section>
 
   <footer>
-    <p>
-      Unit token <a href="${explorerAddress(token.contractAddress)}" class="mono" target="_blank" rel="noopener">${short(token.contractAddress)}</a>
-      · payout wallet <a href="${explorerAddress(wallets.deployer.address)}" class="mono" target="_blank" rel="noopener">${short(wallets.deployer.address)}</a>
-    </p>
-    <p>
-      Testnet demo. The token has no transfer rules. A unit is not a share and this page is not an offer.
-      Rent is test USDC, split by units held at the snapshot block. Each line is rounded down; the dust stays in the reserve.
-    </p>
+    <a class="btn btn-ghost" style="font-size:13px;" href="https://fraestate-landing.vercel.app" target="_blank" rel="noopener">Back to landing page</a>
     <p>Page built ${new Date().toISOString().replace("T", " ").slice(0, 19)} UTC by <code>npm run dashboard</code>.</p>
   </footer>
 </main>

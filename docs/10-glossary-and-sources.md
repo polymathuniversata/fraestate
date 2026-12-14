@@ -105,5 +105,5 @@
 | 2026-12-10 | Week 2 built: `npm run fund`, `npm run buy`, `npm run receipts`. Five real purchases on Arc Testnet: 12.50 USDC in, 25 units out. Doc 14 §14.8–14.11 and doc 06 §6.1.1 |
 | 2026-12-11 | Week 2 flow simplified: the faucet API route is gone, `npm run faucet` is now `npm run fund`, and `fund` skips a wallet it already funded |
 | 2026-12-11 | Week 3 built: `npm run rent -- <amount> <label>` (snapshot, split, one payout per holder, receipts) and `npm run dashboard` (static page). Doc 14 §14.13–14.16, doc 06 §6.2.1, two new rules in doc 15 |
-| 2026-12-11 | Published the dashboard at https://fraestate-dashboard-hobuzq.freebuff.site. Site ID and update steps in `site/README.md`; doc 14 §14.17 |
+| 2026-12-11 | Published the dashboard at https://fraestate-dashboard.vercel.app. Update steps in `site/README.md`; doc 14 §14.17 |
 | 2026-12-11 | Re-pointed the demo to the product idea: a Sinza flat in Dar es Salaam, one unit = 10,000 TZS at a fixed demo rate of 2,600 TZS per USDC, TZS shown on every screen. New token `0xc7a6…e352`, 5 purchases of one unit, rent run of 300 TZS |

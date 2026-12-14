@@ -8,6 +8,30 @@ public dashboard (week 3, §14.13).
 
 Everything here is testnet only. No real money. No real share.
 
+## 14.0 Setup from a fresh clone
+
+A new clone has no `.env` and no `.state/`. Both are ignored by git. Do these
+steps once, before any other command:
+
+1. Check Node. Run `node --version`. It must be 22.18 or newer.
+2. Run `npm install` in the repo root.
+3. Copy the template: `cp .env.example .env`. On Windows use
+   `copy .env.example .env`.
+4. Open `.env` and fill two values:
+   - `CIRCLE_API_KEY`: your testnet key. Circle Console → Developers → API keys.
+   - `CIRCLE_ENTITY_SECRET`: 64 hex characters. If you have none, run
+     `npm run entity-secret` to make one and register it. The script writes the
+     value into `.env` for you.
+5. Run `npm run preflight`. Every line must show `OK`, and the last line must
+   say `Preflight passed.`
+
+If preflight prints `FAIL CIRCLE_API_KEY set`, the key is missing from `.env`.
+If it prints `HTTP 401`, the key is wrong or is a mainnet key. Make a testnet
+key and try again.
+
+`.state/` starts empty on a new clone. The scripts fill it as they run, so run
+the steps in 14.1 in order.
+
 ## 14.1 What runs
 
 | Step | Command | Output |
@@ -336,20 +360,20 @@ Keep it under two minutes.
 
 ## 14.17 Publish the dashboard
 
-The page is live at https://fraestate-dashboard-hobuzq.freebuff.site. The preview
-environment is https://fraestate-dashboard-hobuzq-preview.freebuff.site. The site
-id and the update steps are in `site/README.md`.
+The dashboard is live at https://fraestate-dashboard.vercel.app. The landing
+page is live at https://fraestate-landing.vercel.app. Each one is its own Vercel
+project, in the `echain` scope. The update steps are in `site/README.md`.
 
 What is uploaded:
 
 | Path | Role |
 | --- | --- |
-| `dashboard/index.html` | The page. Made by `npm run dashboard`. Ignored by git |
-| `site/worker.js` | A passthrough: `env.ASSETS.fetch(request)` |
-| `site.manifest.json` | The deploy manifest. Paths are relative to the project root |
+| `dashboard/index.html` | The hub page. Made by `npm run dashboard`. Ignored by git |
+| `dashboard/overview.html`, `owners.html`, `rent-runs.html`, `purchases.html` | The sub-pages. Also made by `npm run dashboard` |
+| `dashboard/vercel.json` | Static config. No build step. Clean URLs are on |
+| `landing/index.html`, `landing/img/` | The landing page and its images |
+| `landing/vercel.json` | Static config. No build step |
 
-A publish is a snapshot. To update the live page: run a rent run if there is
-new data, run `npm run dashboard`, deploy the same manifest, then check that the
-environment says `published: true`. Do not change the worker to serve `/`
-through `/index.html` by hand: the assets layer already does that, and a second
-redirect makes a loop.
+A deploy is a snapshot. To update the live page: run a rent run if there is new
+data, run `npm run dashboard`, then deploy again. Vercel serves `index.html` at
+`/` by itself, so no redirect rule is needed.

@@ -218,7 +218,7 @@ Circle funds things that grow USDC use. Track these from day one, in one public 
 
 Have these ready before we submit. A reviewer will ask.
 
-- [ ] Live product URL, working without a login wall: https://fraestate-dashboard-hobuzq.freebuff.site
+- [ ] Live product URL, working without a login wall: https://fraestate-dashboard.vercel.app
 - [ ] 3-minute demo video, clear voice, no slides
 - [ ] GitHub repo, public, with a real README
 - [ ] Contract addresses, verified on the Arc explorer
